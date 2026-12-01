@@ -109,6 +109,7 @@ Según la memoria de cálculo ([`docs/calculos/`](docs/calculos/)), la Pixy2 se 
 
 ```
 ├── src/                 train.py, predict.py, check_weights.py
+├── notebooks/           entrenar_v1_colab.ipynb (reentrenar y evaluar en Colab)
 ├── configs/             args originales del entrenamiento y data.yaml de ejemplo
 ├── results/             métricas, curvas, matrices de confusión, predicciones (corrida de Colab)
 ├── weights/best.pt      pesos de la corrida de Colab (ver "Verificación posterior")
@@ -120,7 +121,7 @@ Según la memoria de cálculo ([`docs/calculos/`](docs/calculos/)), la Pixy2 se 
 
 ## Cómo reproducir
 
-Son scripts de Python: no se compilan, se ejecutan con `python`. Se necesita una versión de `ultralytics` que incluya YOLO26 y, para entrenar con ritmo razonable, una GPU.
+Son scripts de Python: no se compilan, se ejecutan con `python`. Se necesita una versión de `ultralytics` que incluya YOLO26 y, para entrenar con ritmo razonable, una GPU. Para reentrenar con una GPU de Colab hay un cuaderno preparado ([abrir en Colab](https://colab.research.google.com/github/juanquiceno1505/pin-classifier-yolo-seg/blob/main/notebooks/entrenar_v1_colab.ipynb)); todavía no se ha ejecutado.
 
 ```bash
 pip install -r requirements.txt
