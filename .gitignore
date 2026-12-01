@@ -8,11 +8,15 @@ venv/
 # Salidas de ejecucion
 runs/
 
-# Datos y pesos pesados (solo se versiona weights/best.pt)
-dataset/
+# Datos y pesos pesados (solo se versionan los archivos listados abajo)
 *.zip
+!dataset/pines_v1_yolo_seg.zip
+!cad/Caja_PixyCam_V2_Inventor.zip
 *.pt
 !weights/best.pt
+
+# Datasets descomprimidos
+dataset/*/
 
 # Entorno y sistema
 .env

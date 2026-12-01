@@ -1,6 +1,6 @@
 # Clasificación de pines milimétricos por visión artificial (YOLO26s-seg)
 
-> **English summary.** Computer-vision part of a university mechatronics design project (team *ProPin Systems*): a machine that sorts and counts the small brass pins used in lock cylinders by length (7 classes, 5.1–8.1 mm). This repository contains the trained YOLO26s-seg instance-segmentation model (PyTorch / Ultralytics), its training results, sample images, and the mechanical design documentation (CAD, calculations). A physical prototype was built; the original control code was lost, so it is **not** included.
+> **English summary.** Computer-vision part of a university mechatronics design project (team *ProPin Systems*): a machine that sorts and counts the small brass pins used in lock cylinders by length (7 classes, 5.1–8.1 mm). This repository contains the trained YOLO26s-seg instance-segmentation model (PyTorch / Ultralytics), its training results, a labeled segmentation dataset (843 images, 7 classes), and the mechanical design documentation (CAD, camera-mounting geometry, calculations). A physical prototype was built; the original control code was lost, so it is **not** included.
 
 ## Contexto
 
@@ -40,9 +40,9 @@ Más curvas (`results.png`, PR, F1) en [`results/`](results/).
 
 ## Datos
 
-- **Entrenamiento:** exportación de Roboflow (24 de mayo de 2026) con **1 396 imágenes**, formato YOLO, sin preprocesamiento ni aumentos en la exportación. La ruta y los nombres de clase del registro de entrenamiento corresponden a esa versión.
-- **Capturas posteriores corregidas:** el proyecto tiene además un conjunto de 701 capturas (351 + 350) tomadas después del entrenamiento reportado. No se usó en los resultados de arriba.
-- **En este repositorio:** solo 2 imágenes de muestra por clase en [`samples/`](samples/). El dataset completo no se publica (proyecto privado en Roboflow).
+- **Dataset publicado:** [`dataset/pines_v1_yolo_seg.zip`](dataset/pines_v1_yolo_seg.zip), 843 imágenes etiquetadas con máscaras de segmentación en 7 clases, con división `train` / `valid` / `test` (detalles en [`dataset/README.md`](dataset/README.md)). Licencia CC BY 4.0.
+- **Dataset del entrenamiento reportado:** exportación de Roboflow del 24 de mayo de 2026 con **1 396 imágenes**, sin preprocesamiento ni aumentos. La ruta y los nombres de clase del registro de entrenamiento corresponden a esa versión. No se incluye por tamaño (178 MB); el dataset publicado es una versión posterior, y **no se usó** para las métricas de arriba.
+- **Muestras:** 2 imágenes por clase en [`samples/`](samples/).
 
 ## Diseño del sistema
 
@@ -75,7 +75,15 @@ Elementos de diseño (con sus memorias de cálculo en [`docs/calculos/`](docs/ca
 
 Diagramas funcionales: [`caja negra`](docs/images/diagrama_caja_negra.jpeg) y [`flujo funcional`](docs/images/diagrama_flujo_funcional.jpeg). Figura de la presentación final con una medición del largo en píxeles sobre una captura de la Pixy2: [`medicion_largo_pixy2_ejemplo.png`](docs/images/medicion_largo_pixy2_ejemplo.png).
 
-El modelo CAD de la selectora está en [`cad/SELECCIONADORA.stp`](cad/SELECCIONADORA.stp) (formato STEP).
+El modelo CAD de la selectora está en [`cad/SELECCIONADORA.stp`](cad/SELECCIONADORA.stp) (formato STEP) y la caja de la cámara en [`cad/Caja_PixyCam_V2_Inventor.zip`](cad/Caja_PixyCam_V2_Inventor.zip) (archivos nativos de Autodesk Inventor).
+
+### Montaje de la cámara
+
+Según la memoria de cálculo ([`docs/calculos/`](docs/calculos/)), la Pixy2 se monta **en vista cenital, a 90° del plano del pin**, para evitar error de paralaje en la longitud. Con un campo de visión de 20 mm (algo mayor que el pin más largo, 8.1 mm) y un ángulo de visión de la lente de ≈ 40°, la altura resulta **h = FOV / (2·tan 20°) ≈ 27.5 mm**. Con 976 píxeles verticales, eso da ≈ 48.8 px/mm, es decir ≈ 24 píxeles de diferencia entre dos clases separadas 0.5 mm.
+
+![Esquema del montaje de la cámara](docs/images/pixy2_montaje_esquema.svg)
+
+> Es un **cálculo de diseño**. La distancia real con la que se tomaron las capturas del dataset no quedó documentada en los archivos conservados.
 
 ## Estructura del repositorio
 
@@ -84,9 +92,10 @@ El modelo CAD de la selectora está en [`cad/SELECCIONADORA.stp`](cad/SELECCIONA
 ├── configs/             args originales del entrenamiento y data.yaml de ejemplo
 ├── results/             métricas, curvas, matrices de confusión, predicciones
 ├── weights/best.pt      pesos entrenados (YOLO26s-seg)
+├── dataset/             dataset etiquetado (ZIP) y su README
 ├── samples/             2 imágenes por clase
-├── docs/                diagramas, imágenes CAD y memorias de cálculo (PDF)
-└── cad/                 SELECCIONADORA.stp
+├── docs/                diagramas, esquema de la cámara, imágenes CAD y memorias de cálculo (PDF)
+└── cad/                 SELECCIONADORA.stp y caja de la cámara (Inventor)
 ```
 
 ## Cómo reproducir
@@ -108,7 +117,7 @@ python src/train.py --data ruta/a/data.yaml
 ## Limitaciones
 
 - **Posible sobreestimación:** las capturas se tomaron en intervalos cortos, con el mismo montaje e iluminación, y el entrenamiento se hizo con `augment: false` (ver `configs/training_args_original.yaml`). Las imágenes de entrenamiento y validación pueden ser casi idénticas, así que las métricas de ≈ 0.99 probablemente son optimistas frente a condiciones nuevas.
-- **División del dataset:** la exportación de Roboflow que se conserva solo contiene la carpeta de entrenamiento (1 396 imágenes), por lo que no se puede reconstruir el tamaño exacto del conjunto de validación.
+- **División del dataset del entrenamiento:** la exportación del 24 de mayo que se conserva solo contiene la carpeta de entrenamiento (1 396 imágenes), por lo que no se puede reconstruir el tamaño exacto del conjunto de validación.
 - **Sin código de control:** el código del prototipo (procesamiento en Python y control con Arduino) no se conserva.
 - **Sin medición en milímetros en este repo:** el modelo clasifica por clase de longitud; no estima la longitud en mm.
 
@@ -118,4 +127,6 @@ Proyecto de equipo **ProPin Systems**: Juan Pablo Muñoz Quiceno, Cristian Andr�
 
 ## Licencia
 
-El código de `src/` se distribuye bajo licencia MIT (ver [`LICENSE`](LICENSE)). Las imágenes, documentos y archivos CAD pertenecen al equipo y se publican solo para consulta como parte de un portafolio.
+- **Código** (`src/`): MIT (ver [`LICENSE`](LICENSE)).
+- **Dataset** (`dataset/`): CC BY 4.0.
+- **Imágenes, documentos y archivos CAD:** pertenecen al equipo y se publican solo para consulta como parte de un portafolio.
