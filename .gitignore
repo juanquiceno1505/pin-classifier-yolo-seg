@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Salidas de ejecucion
+runs/
+
+# Datos y pesos pesados (solo se versiona weights/best.pt)
+dataset/
+*.zip
+*.pt
+!weights/best.pt
+
+# Entorno y sistema
+.env
+.vscode/
+.DS_Store
+Thumbs.db

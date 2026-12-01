@@ -1,0 +1,2 @@
+# Usa una version reciente de ultralytics que incluya YOLO26.
+ultralytics
