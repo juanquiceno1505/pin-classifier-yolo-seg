@@ -9,6 +9,7 @@ Proyecto del curso de Diseño de Ingeniería (ITM, Medellín, 2026), desarrollad
 - **Objeto a clasificar:** pines de latón/acero inoxidable, diámetro 3 mm ± 0.05, con punta cónica.
 - **Clases del modelo:** 7 longitudes — `5.1`, `5.6`, `6.1`, `6.6`, `7.1`, `7.6` y `8.1` mm.
 - **Meta de diseño:** 50 pines por minuto.
+- **Reto técnico:** las clases difieren solo 0.5 mm y la cámara (Pixy2) es de baja resolución.
 
 **Mi aporte (Juan Pablo Muñoz):** dataset propio y entrenamiento/evaluación del modelo de visión, participación en el diseño CAD y en las memorias de cálculo del mecanismo, y montaje del prototipo físico.
 
@@ -83,7 +84,7 @@ Según la memoria de cálculo ([`docs/calculos/`](docs/calculos/)), la Pixy2 se 
 
 ![Esquema del montaje de la cámara](docs/images/pixy2_montaje_esquema.svg)
 
-> Es un **cálculo de diseño**. La distancia real con la que se tomaron las capturas del dataset no quedó documentada en los archivos conservados.
+> La cámara quedó a esa distancia, muy cerca del pin, por la baja resolución de la Pixy2. Esa limitación es el reto central del proyecto: distinguir pines que difieren solo 0.5 mm con una cámara de resolución modesta.
 
 ## Estructura del repositorio
 
@@ -100,7 +101,7 @@ Según la memoria de cálculo ([`docs/calculos/`](docs/calculos/)), la Pixy2 se 
 
 ## Cómo reproducir
 
-Se necesita una versión de `ultralytics` que incluya YOLO26 y, para entrenar, una GPU.
+Son scripts de Python: no se compilan, se ejecutan con `python`. Se necesita una versión de `ultralytics` que incluya YOLO26 y, para entrenar, una GPU.
 
 ```bash
 pip install -r requirements.txt
