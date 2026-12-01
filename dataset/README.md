@@ -27,7 +27,7 @@ Para entrenar, ver [`../src/train.py`](../src/train.py).
 
 ## Relación con el modelo publicado
 
-Los pesos de [`../weights/best.pt`](../weights/best.pt) y las métricas del README principal vienen de una **versión anterior** del dataset (exportada el 24 de mayo de 2026: 1 396 imágenes sin aumentos, con nombres de clase `5.1`, `5.6`…). Esa versión no se incluye por tamaño (178 MB). Este dataset es una versión posterior, etiquetada y con división `train` / `valid` / `test`, y **no se usó** para los resultados reportados.
+Los pesos de [`../weights/best.pt`](../weights/best.pt) se entrenaron en Colab **antes** de esta versión del dataset (24 de mayo de 2026), y este dataset no se usó para entrenarlos. Evaluados sobre estas imágenes con [`../src/check_weights.py`](../src/check_weights.py), los pesos aciertan 3 de 35 imágenes de `test` y 3 de 70 de `valid`, cerca del azar (1 de 7 ≈ 14 %). Los detalles están en la sección "Verificación posterior" del [README principal](../README.md). El siguiente paso previsto es reentrenar con este dataset y evaluar en `test`.
 
 ## Licencia y créditos
 
